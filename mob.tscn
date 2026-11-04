@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://defdm2qdva75q"]
+
+[ext_resource type="PackedScene" uid="uid://bicorb7we351t" path="res://art/mob.glb" id="1_dy6sc"]
+[ext_resource type="Script" uid="uid://c5wp01kn08qxe" path="res://mob.gd" id="1_nokgg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6jwj7"]
+size = Vector3(1.5, 0.7, 1.8)
+
+[node name="mob" type="CharacterBody3D" unique_id=501467596]
+script = ExtResource("1_nokgg")
+
+[node name="pivot" type="Node3D" parent="." unique_id=1497452970]
+
+[node name="character" parent="pivot" unique_id=2062237535 instance=ExtResource("1_dy6sc")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1595437915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_6jwj7")
+
+[node name="VisibleOnScreenEnabler3D" type="VisibleOnScreenEnabler3D" parent="." unique_id=1901187175]
+aabb = AABB(-1.2677618, -1, -1.7327831, 2.5355237, 2, 3.925527)
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler3D" to="." method="_on_visible_on_screen_enabler_3d_screen_exited"]
